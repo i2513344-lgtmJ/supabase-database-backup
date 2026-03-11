@@ -20,7 +20,7 @@ on:
 
       name: Run pg_dump (gold schema only)
        env:
-         PGPASSWORD: ${{secrets.43759816Jani}}
+         PGPASSWORD: ${{secrets.SUPABASE_DB_PASSWORD}}
 
        run:
         pg_dump \
@@ -38,5 +38,6 @@ on:
          name: gold-backup
          path:gold_backup.dump
    
+
 
 
