@@ -21,11 +21,13 @@ on:
       name: Run pg_dump (gold schema only)
        env:
          PGPASSWORD: ${{secrets.SUPABASE_DB_PASSWORD}}
+         PGSSLMODE: require
 
        run:
         pg_dump \
-            -h db.IC-JACK7-2026.supabase.co \
-            -U postgres \
+            -h ${{secrets SUPABASA_DB_HOST }} \
+            -p 5432 \
+            -U ${{secrets SUPABASE_DB_USER}} \
             -d postgres \
             -n gold \
             -F c \
