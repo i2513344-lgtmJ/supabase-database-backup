@@ -1,0 +1,42 @@
+name: supabase-backup
+
+on:
+  workflow_dispatch:
+  schedule:
+  - cron: "0 5 * * *" #Corre todos los días en UTC
+
+  jobs:
+   backup:
+    runs-on: ubuntu-latest
+
+    steps: 
+     -name: Checkout repository
+      uses: action/Checkout@v4
+
+      -name: Install PostgreSQL client
+       run:
+         sudo apt update
+         sudo apt Install -y postgrsql-client
+
+      name: Run pg_dump (gold schema only)
+       env:
+         PGPASSWORD: ${{secrets.43759816Jani}}
+
+       run:
+        pg_dump \
+            -h db.IC-JACK7-2026.supabase.co \
+            -U postgres \
+            -d postgres \
+            -n gold \
+            -F c \
+            -f gold_backup.dump \
+            --sslmode=require
+
+      -name: Upload backup artifact
+       uses: actions/upload-artifact@v4
+       with: 
+         name: gold-backup
+         path:gold_backup.dump
+   
+
+
